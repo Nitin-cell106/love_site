@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Kitten 🐱💌</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: #ffb6c1;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+  color: #400020;
+}
+
+#container { z-index: 10; max-width: 600px; padding: 20px; }
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 20px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: #fff0f6;
+  color: #c20a55;
+  transition: transform 0.2s;
+}
+button:hover { transform: scale(1.1); }
+
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff4d77;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+.heart::before, .heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff4d77;
+  border-radius: 50%;
+}
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fffacd;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: sparkle 2s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity:0.6; }
+  100% { transform: translateY(-100vh) rotate(45deg); opacity:0; }
+}
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+.poetry { font-size: 22px; margin: 20px; line-height:1.5; }
+#bear { width: 180px; margin: 20px 0; }
+#typing { font-size: 18px; line-height:1.6; text-align: left; margin: 20px auto; max-width: 550px; }
+
+iframe { display: none; } /* hide YouTube player */
+</style>
+</head>
+<body>
+
+<!-- YouTube Background Music -->
+<iframe id="ytMusic" src="https://www.youtube.com/embed/Hf03SC8l-f4?enablejsapi=1&controls=0&loop=1&playlist=Hf03SC8l-f4" allow="autoplay"></iframe>
+
+<div id="container">
+  <h1>Hey my little kitten 🐱💌</h1>
+  <p>I made something special for you 🌸</p>
+  <button id="startBtn">Start</button>
+</div>
+
+<script>
+// Hearts & sparkles
+for(let i=0;i<30;i++){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(4+Math.random()*3)+'s';
+  document.body.appendChild(heart);
+}
+for(let i=0;i<25;i++){
+  const sparkle=document.createElement('div');
+  sparkle.classList.add('sparkle');
+  sparkle.style.top=Math.random()*100+'vh';
+  sparkle.style.left=Math.random()*100+'vw';
+  sparkle.style.animationDelay=Math.random()*2+'s';
+  document.body.appendChild(sparkle);
+}
+
+const container=document.getElementById('container');
+const startBtn=document.getElementById('startBtn');
+const ytMusic=document.getElementById('ytMusic');
+
+const poetryPages=[
+`<p class="poetry">
+When I met you, it feel like nothing.<br>
+Now you are the one i want to feel.<br>
+I love you 💓
+</p>`,
+`<p class="poetry">
+Whenever I see your picture or your face, I stop and think:<br>
+How can someone be so beautiful?<br>
+Your eyes, I could watch them forever,<br>
+Like glowing stars.<br>
+Your face, I could see forever,<br>
+Because it's my habit.
+</p>`,
+`<div id="typing"></div>`
+];
+
+const finalMessage=`Listen, Muskan, my mommy 💖,
+
+Will you be my wife? Well, you already clicked YES 😁.
+Muskan, I love you so much. I really want you to be my wife and the mother of our children.
+I want you to hold my hand and be my girl; I’ll be your man.
+I really can't explain in words how much I love you.
+
+When I wake up, I want to see you,
+To hug you,
+To kiss you,
+And so much more 😏.
+
+I love you more than anything. Be my wife — if you reply YES, then officially you are my wife.
+And I will never leave you, I promise 💓.
+
+Stay forever with me, and I will be with you in every situation.
+
+I love you ❤️ 💓💞💘`;
+
+// Function to send message to YouTube iframe (play)
+function playYouTubeMusic(){
+  ytMusic.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+}
+
+// Start button click
+startBtn.addEventListener('click',()=>{
+  playYouTubeMusic(); // start YouTube music
+  container.innerHTML=`
+  <p style="font-size:20px;">If you click <strong>YES</strong>, you will become my wife 🥺💕<br>Try to click <strong>NO</strong></p>
+  <img id="bear" src="https://media.tenor.com/images/dfd4631087fe6b50ba60adbb9de19e9b/tenor.gif" alt="Cute Bear Holding I Love You Heart" />
+  <div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  `;
+
+  const yesBtn=document.getElementById('yesBtn');
+  const noBtn=document.getElementById('noBtn');
+
+  // No button moves away
+  noBtn.addEventListener('mouseenter',()=>{
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    noBtn.style.position='absolute';
+    noBtn.style.left=x+'px';
+    noBtn.style.top=y+'px';
+  });
+
+  // Yes button → poetry pages
+  yesBtn.addEventListener('click',()=>{
+    let page=0;
+    showPoetry(page);
+
+    function showPoetry(i){
+      if(i<poetryPages.length-1){
+        container.innerHTML=`
+          ${poetryPages[i]}
+          <div><button id="nextBtn">Next</button></div>
+        `;
+        document.getElementById('nextBtn').addEventListener('click',()=>showPoetry(i+1));
+      } else {
+        container.innerHTML=`<div id="typing"></div>`;
+        typeFinalMessage(finalMessage,0);
+      }
+    }
+  });
+});
+
+// Typing animation
+function typeFinalMessage(text,index){
+  const typingDiv=document.getElementById('typing');
+  if(index<text.length){
+    typingDiv.innerHTML+=text.charAt(index)==='\n'?'<br>':text.charAt(index);
+    setTimeout(()=>typeFinalMessage(text,index+1),40);
+  }
+}
+</script>
+
+</body>
+</html>
